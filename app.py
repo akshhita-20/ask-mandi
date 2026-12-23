@@ -6,9 +6,11 @@ import pandas as pd
 import streamlit as st
 
 from dates import pick_dates
+import style
 from query import ALIASES, answer, connect
 
-st.set_page_config(page_title="Ask Mandi", page_icon="🌾", layout="wide")
+st.set_page_config(page_title="Ask Mandi", layout="wide")
+style.inject()
 
 COMMON = set("""price prices rate rates what which show median average mean market markets mandi district
 crop crops last month week year today yesterday highest lowest most paid top days date record records
@@ -64,9 +66,6 @@ def set_question(text):
     st.session_state.question = text
 
 
-st.title("🌾 Ask Mandi")
-st.caption("Madhya Pradesh wholesale crop prices, in ₹ per quintal (100 kg)")
-
 with st.sidebar:
     st.header("Filters")
     crops = run("""SELECT commodity FROM prices GROUP BY 1
@@ -82,6 +81,8 @@ with st.sidebar:
     st.caption(f"Showing {period[0]:%d %b %Y} to {period[1]:%d %b %Y}")
     st.caption(f"Data available: {first:%d %b %Y} to {latest:%d %b %Y}. See **About** for the source.")
 
+style.hero("Ask Mandi", f"Wholesale crop prices in rupees per quintal (100 kg). Data through {latest:%d %b %Y}.")
+
 where, params = "commodity = ?", [crop]
 if district != "All districts":
     where += " AND district = ?"
@@ -91,7 +92,7 @@ params += list(period)
 
 st.subheader(f"{crop} · {district}")
 overview, compare, season, ask = st.tabs(
-    ["📈 Trend", "🏪 Markets", "📅 Best month", "💬 Ask a question"])
+    ["Trend", "Markets", "Best month", "Ask a question"])
 
 with overview:
     trend = run(f"""SELECT CAST(arrival_date AS DATE) AS date, median(modal_price) AS price
@@ -110,7 +111,7 @@ with overview:
         b.metric("Lowest daily", f"₹{trend['price'].min():,.0f}")
         c.metric("Highest daily", f"₹{trend['price'].max():,.0f}")
         d.metric("Days with data", len(trend))
-        st.line_chart(trend, x="date", y="price", y_label="₹ per quintal")
+        st.line_chart(trend, x="date", y="price", y_label="₹ per quintal", color=style.ACCENT)
         st.caption(f"Latest record in this view: {end:%d %b %Y}")
 
 with compare:
@@ -122,10 +123,11 @@ with compare:
         st.warning("No records for this selection.")
     else:
         top = markets.iloc[0]
-        st.success(f"Highest recent price: **{top['market']}** ({top['district']}), "
-                   f"typically ₹{top['price']:,.0f} per quintal.")
+        with st.container(border=True):
+            st.markdown(f"**Highest recent price:** {top['market']} ({top['district']}), "
+                        f"typically ₹{top['price']:,.0f} per quintal.")
         st.caption("Median price over the last 30 days of this view. Markets with few records are less reliable.")
-        st.bar_chart(markets.head(10), x="market", y="price", horizontal=True, sort="-price")
+        st.bar_chart(markets.head(10), x="market", y="price", horizontal=True, sort="-price", color=style.ACCENT)
         st.dataframe(markets, hide_index=True, width="stretch")
         st.download_button("Download CSV", markets.to_csv(index=False), "markets.csv")
 
@@ -139,7 +141,7 @@ with season:
         best = months.loc[months["price"].idxmax()]
         st.write(f"Highest typical price: **{best['month']}**, ₹{best['price']:,.0f} "
                  f"({best['days']:.0f} days of data)")
-        st.bar_chart(months, x="month", y="price", sort=False)
+        st.bar_chart(months, x="month", y="price", sort=False, color=style.ACCENT)
         st.caption("Past prices in the selected period. This is not a forecast.")
 
 with ask:
@@ -174,7 +176,7 @@ with ask:
                 if len(df) > 1 and numeric and first_col not in numeric:
                     try:
                         draw = st.line_chart if pd.api.types.is_datetime64_any_dtype(df[first_col]) else st.bar_chart
-                        draw(df.head(30), x=first_col, y=numeric[0])
+                        draw(df.head(30), x=first_col, y=numeric[0], color=style.ACCENT)
                     except Exception:
                         pass
                 if len(df) >= 1000:

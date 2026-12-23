@@ -1,14 +1,16 @@
 import streamlit as st
 
+import style
 from query import connect
 
 # Edit this line to match where YOUR data came from.
 SOURCE = ("Agmarknet daily mandi prices published by the Government of India. "
-          "This copy comes from the Kaggle dataset 'Daily Market Prices of Commodity India', "
+          "This copy comes from the Kaggle dataset 'India Mandi Daily Commodity Prices', "
           "filtered to Madhya Pradesh. It is a third-party copy, so a few figures may "
           "differ from the official site.")
 
-st.set_page_config(page_title="About | Ask Mandi", page_icon="ℹ️", layout="wide")
+st.set_page_config(page_title="About | Ask Mandi", layout="wide")
+style.inject()
 
 
 @st.cache_resource
@@ -20,7 +22,7 @@ def run(sql):
     return database().cursor().execute(sql).df()
 
 
-st.title("ℹ️ About the data")
+style.hero("About the data", "Source, coverage and known limitations.")
 st.write(SOURCE)
 st.markdown("""
 - Prices are in **₹ per quintal** (1 quintal = 100 kg).

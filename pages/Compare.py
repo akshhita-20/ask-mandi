@@ -1,9 +1,11 @@
 import streamlit as st
 
 from dates import pick_dates
+import style
 from query import connect
 
-st.set_page_config(page_title="Compare | Ask Mandi", page_icon="⚖️", layout="wide")
+st.set_page_config(page_title="Compare | Ask Mandi", layout="wide")
+style.inject()
 
 
 @st.cache_resource
@@ -15,7 +17,7 @@ def run(sql, params=None):
     return database().cursor().execute(sql, params or []).df()
 
 
-st.title("⚖️ Compare prices")
+style.hero("Compare prices", "Put up to four districts or crops side by side over any period.")
 mode = st.radio("Compare", ["Districts", "Crops"], horizontal=True)
 crops = run("SELECT DISTINCT commodity FROM prices ORDER BY 1")["commodity"].tolist()
 districts = run("SELECT DISTINCT district FROM prices ORDER BY 1")["district"].tolist()

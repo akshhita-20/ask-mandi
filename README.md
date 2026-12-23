@@ -1,8 +1,8 @@
-# Ask Mandi 🌾
+# Ask Mandi
 
 Explore and question Madhya Pradesh mandi (wholesale market) crop prices in plain English.
 
-**Live app:** https://ask-mandi-eh8zabkjo8actm7yf3sbvn.streamlit.app/
+**Live app:** _add your Streamlit link here after deploying_
 
 ## What it does
 - **Trend:** typical price, lowest and highest day, and the change against the previous 7 days
