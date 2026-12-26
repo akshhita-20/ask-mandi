@@ -1,6 +1,8 @@
 """Step 1: download 1,000 Madhya Pradesh mandi rows and inspect them."""
 from dotenv import load_dotenv
+
 load_dotenv()
+
 import os
 import sys
 import time
@@ -11,6 +13,9 @@ import requests
 
 URL = "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24"
 KEY = os.getenv("DATA_GOV_API_KEY")
+# data.gov.in rejects the default Python identity (HTTP 502), so look like a browser
+HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                         "(KHTML, like Gecko) Chrome/120.0 Safari/537.36"}
 
 
 def fetch(limit, offset=0, filters=None):
@@ -19,7 +24,7 @@ def fetch(limit, offset=0, filters=None):
         params[f"filters[{field}]"] = value
     for attempt in range(1, 6):
         try:
-            response = requests.get(URL, params=params, timeout=180)
+            response = requests.get(URL, params=params, headers=HEADERS, timeout=180)
             if response.ok:
                 return response.json().get("records", [])
             problem = f"HTTP {response.status_code}"
@@ -35,7 +40,6 @@ def main():
     if not KEY:
         sys.exit("Set DATA_GOV_API_KEY first.")
 
-    # Look at one row to learn the exact column names.
     sample = fetch(limit=1)
     if not sample:
         sys.exit("No records returned. Check the key or try again later.")
@@ -43,7 +47,6 @@ def main():
     if not state_field:
         sys.exit(f"No state column. Columns are: {list(sample[0])}")
 
-    # The API may return fewer rows than asked, so fetch page by page.
     rows = []
     while len(rows) < 1000:
         page = fetch(1000 - len(rows), len(rows), {state_field: "Madhya Pradesh"})

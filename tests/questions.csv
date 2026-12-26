@@ -5,27 +5,27 @@ How many different crops are there?,SELECT count(DISTINCT commodity) FROM prices
 What is the highest modal price ever recorded for Wheat?,SELECT max(modal_price) FROM prices WHERE commodity = 'Wheat'
 How many records are there for Wheat?,SELECT count(*) FROM prices WHERE commodity = 'Wheat'
 Which district has the highest median price for Wheat?,SELECT district FROM prices WHERE commodity = 'Wheat' GROUP BY 1 ORDER BY median(modal_price) DESC LIMIT 1
-What is the highest modal price ever recorded for Maize?,SELECT max(modal_price) FROM prices WHERE commodity = 'Maize'
-How many records are there for Maize?,SELECT count(*) FROM prices WHERE commodity = 'Maize'
-Which district has the highest median price for Maize?,SELECT district FROM prices WHERE commodity = 'Maize' GROUP BY 1 ORDER BY median(modal_price) DESC LIMIT 1
 What is the highest modal price ever recorded for Soyabean?,SELECT max(modal_price) FROM prices WHERE commodity = 'Soyabean'
 How many records are there for Soyabean?,SELECT count(*) FROM prices WHERE commodity = 'Soyabean'
 Which district has the highest median price for Soyabean?,SELECT district FROM prices WHERE commodity = 'Soyabean' GROUP BY 1 ORDER BY median(modal_price) DESC LIMIT 1
-What is the highest modal price ever recorded for Bengal Gram (Gram)(Whole)?,SELECT max(modal_price) FROM prices WHERE commodity = 'Bengal Gram (Gram)(Whole)'
-How many records are there for Bengal Gram (Gram)(Whole)?,SELECT count(*) FROM prices WHERE commodity = 'Bengal Gram (Gram)(Whole)'
-Which district has the highest median price for Bengal Gram (Gram)(Whole)?,SELECT district FROM prices WHERE commodity = 'Bengal Gram (Gram)(Whole)' GROUP BY 1 ORDER BY median(modal_price) DESC LIMIT 1
+What is the highest modal price ever recorded for Maize?,SELECT max(modal_price) FROM prices WHERE commodity = 'Maize'
+How many records are there for Maize?,SELECT count(*) FROM prices WHERE commodity = 'Maize'
+Which district has the highest median price for Maize?,SELECT district FROM prices WHERE commodity = 'Maize' GROUP BY 1 ORDER BY median(modal_price) DESC LIMIT 1
+What is the highest modal price ever recorded for Bengal Gram(Gram)(Whole)?,SELECT max(modal_price) FROM prices WHERE commodity = 'Bengal Gram(Gram)(Whole)'
+How many records are there for Bengal Gram(Gram)(Whole)?,SELECT count(*) FROM prices WHERE commodity = 'Bengal Gram(Gram)(Whole)'
+Which district has the highest median price for Bengal Gram(Gram)(Whole)?,SELECT district FROM prices WHERE commodity = 'Bengal Gram(Gram)(Whole)' GROUP BY 1 ORDER BY median(modal_price) DESC LIMIT 1
 What is the highest modal price ever recorded for Mustard?,SELECT max(modal_price) FROM prices WHERE commodity = 'Mustard'
 How many records are there for Mustard?,SELECT count(*) FROM prices WHERE commodity = 'Mustard'
 Which district has the highest median price for Mustard?,SELECT district FROM prices WHERE commodity = 'Mustard' GROUP BY 1 ORDER BY median(modal_price) DESC LIMIT 1
 How many records are there for Sagar?,SELECT count(*) FROM prices WHERE district = 'Sagar'
 What is the median modal price of Wheat in Sagar?,SELECT median(modal_price) FROM prices WHERE commodity = 'Wheat' AND district = 'Sagar'
-How many records are there for Dhar?,SELECT count(*) FROM prices WHERE district = 'Dhar'
-What is the median modal price of Wheat in Dhar?,SELECT median(modal_price) FROM prices WHERE commodity = 'Wheat' AND district = 'Dhar'
 How many records are there for Mandsaur?,SELECT count(*) FROM prices WHERE district = 'Mandsaur'
 What is the median modal price of Wheat in Mandsaur?,SELECT median(modal_price) FROM prices WHERE commodity = 'Wheat' AND district = 'Mandsaur'
-How many records are there for Shivpuri?,SELECT count(*) FROM prices WHERE district = 'Shivpuri'
-What is the median modal price of Wheat in Shivpuri?,SELECT median(modal_price) FROM prices WHERE commodity = 'Wheat' AND district = 'Shivpuri'
+How many records are there for Dhar?,SELECT count(*) FROM prices WHERE district = 'Dhar'
+What is the median modal price of Wheat in Dhar?,SELECT median(modal_price) FROM prices WHERE commodity = 'Wheat' AND district = 'Dhar'
 How many records are there for Indore?,SELECT count(*) FROM prices WHERE district = 'Indore'
 What is the median modal price of Wheat in Indore?,SELECT median(modal_price) FROM prices WHERE commodity = 'Wheat' AND district = 'Indore'
-What was the median price of Wheat last month?,SELECT median(modal_price) FROM prices WHERE commodity = 'Wheat' AND CAST(arrival_date AS DATE) BETWEEN '2026-03-01' AND '2026-03-31'
-What was the median price of Maize last month?,SELECT median(modal_price) FROM prices WHERE commodity = 'Maize' AND CAST(arrival_date AS DATE) BETWEEN '2026-03-01' AND '2026-03-31'
+How many records are there for Sehore?,SELECT count(*) FROM prices WHERE district = 'Sehore'
+What is the median modal price of Wheat in Sehore?,SELECT median(modal_price) FROM prices WHERE commodity = 'Wheat' AND district = 'Sehore'
+What was the median price of Wheat last month?,SELECT median(modal_price) FROM prices WHERE commodity = 'Wheat' AND CAST(arrival_date AS DATE) BETWEEN '2026-11-01' AND '2026-11-30'
+What was the median price of Soyabean last month?,SELECT median(modal_price) FROM prices WHERE commodity = 'Soyabean' AND CAST(arrival_date AS DATE) BETWEEN '2026-11-01' AND '2026-11-30'
